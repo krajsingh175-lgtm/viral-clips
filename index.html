@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317181b'/%3E%3Cpath d='M11 9v14l13-7z' fill='white'/%3E%3C/svg%3E" />
+    <title>Clippy — YouTube to Viral Clips</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Clippy home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7.5 7.2v9.6l8.2-4.8-8.2-4.8Z"/><circle cx="12" cy="12" r="9"/></svg>
+          </span>
+          <span>Clippy</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-item active" href="#">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>
+            <span>New clip</span>
+          </a>
+          <a class="nav-item" href="#">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+            <span>My clips</span>
+            <span class="count">4</span>
+          </a>
+          <a class="nav-item" href="#">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>History</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a class="nav-item" href="#">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 0 1 4.6.8c0 1.8-2.3 2-2.3 3.7M12 17h.01"/></svg>
+            <span>Help & support</span>
+          </a>
+          <div class="profile">
+            <div class="avatar">RK</div>
+            <div class="profile-copy">
+              <strong>R K Singh</strong>
+              <span>Free plan</span>
+            </div>
+            <button class="icon-button" aria-label="Account menu">•••</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">AI video editor</p>
+            <h1>Create viral clips</h1>
+          </div>
+          <button class="credits" type="button">
+            <span class="bolt">⚡</span>
+            <span><strong>12</strong> credits left</span>
+            <span class="upgrade">Upgrade</span>
+          </button>
+        </header>
+
+        <section class="workspace">
+          <div class="import-panel">
+            <div class="step-heading">
+              <span class="step-number">1</span>
+              <div>
+                <h2>Add a YouTube video</h2>
+                <p>Paste a link to find the best moments automatically.</p>
+              </div>
+            </div>
+
+            <form id="clipForm" class="url-form">
+              <label for="videoUrl">YouTube URL</label>
+              <div class="input-row">
+                <div class="url-input-wrap">
+                  <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l2-2a5 5 0 0 0-7.07-7.07l-1.15 1.15"/><path d="M14 11a5 5 0 0 0-7.54-.54l-2 2a5 5 0 0 0 7.07 7.07l1.15-1.15"/></svg>
+                  <input id="videoUrl" type="url" placeholder="https://youtube.com/watch?v=..." value="https://youtu.be/PHSsdHu2Er0" required />
+                </div>
+                <button id="analyzeButton" class="primary-button" type="submit">
+                  <span>Find clips</span>
+                  <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+              <p id="formMessage" class="form-message" role="status"></p>
+            </form>
+
+            <div class="divider"><span>or</span></div>
+
+            <label class="dropzone" id="dropzone">
+              <input type="file" accept="video/*" />
+              <span class="upload-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>
+              </span>
+              <span><strong>Upload a video</strong><small>MP4, MOV or WebM up to 2 GB</small></span>
+            </label>
+
+            <div class="format-row">
+              <div>
+                <span class="format-label">Clip format</span>
+                <div class="format-options" role="radiogroup" aria-label="Clip format">
+                  <button class="format-option active" type="button" data-format="9:16" aria-pressed="true"><span class="ratio portrait"></span><span>9:16</span></button>
+                  <button class="format-option" type="button" data-format="1:1" aria-pressed="false"><span class="ratio square"></span><span>1:1</span></button>
+                  <button class="format-option" type="button" data-format="16:9" aria-pressed="false"><span class="ratio landscape"></span><span>16:9</span></button>
+                </div>
+              </div>
+              <div>
+                <span class="format-label">Language</span>
+                <button class="select-button" type="button">Auto-detect <span>⌄</span></button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="preview-panel">
+            <div class="preview-heading">
+              <div>
+                <span class="status-dot"></span>
+                <span>Preview</span>
+              </div>
+              <button class="icon-button" type="button" aria-label="More preview options">•••</button>
+            </div>
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="video-placeholder">
+                  <div class="placeholder-glow"></div>
+                  <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></svg>
+                </div>
+                <div class="caption-preview">
+                  <span>The moment that</span>
+                  <strong>changes everything</strong>
+                </div>
+              </div>
+            </div>
+            <div class="preview-footer">
+              <span>Ready to analyze</span>
+              <div class="mini-progress"><span></span></div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
